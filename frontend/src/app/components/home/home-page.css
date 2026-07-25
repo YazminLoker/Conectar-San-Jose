@@ -1,0 +1,1307 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ========== HEADER (mobile first) ========== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px;
+  gap: 8px;
+}
+
+.logo {
+  width: 90px;
+  flex-shrink: 0;
+}
+
+/* Hamburger */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1001;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  background: #333;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 6px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -6px);
+}
+
+nav {
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 75%;
+  max-width: 300px;
+  height: 100vh;
+  background: #dfeceb;
+  padding: 80px 30px 30px;
+  gap: 20px;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+  z-index: 1000;
+  border-radius: 0;
+  overflow-y: auto;
+}
+
+nav.open {
+  display: flex;
+}
+
+nav a {
+  text-decoration: none;
+  color: #000;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+/* Overlay for nav */
+.nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 999;
+}
+
+.nav-overlay.open {
+  display: block;
+}
+
+/* ========== HERO ========== */
+.hero {
+  width: 100%;
+  height: calc(100vh - 60px);
+  min-height: 500px;
+  scroll-margin-top: 0;
+  background: linear-gradient(135deg, #71e0dd, #e2e3e3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 16px 40px;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.contenedor-texto {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: none;
+}
+
+.decoracion {
+  position: absolute;
+  width: min(200vw, 1000px);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.texto {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  top: -20px;
+}
+
+.texto h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.18);
+  margin-bottom: -4px;
+}
+
+.subtitulo {
+  font-size: clamp(1.2rem, 5vw, 2.6rem);
+  font-weight: 300;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+  margin-bottom: -2px;
+}
+
+.texto h2 {
+  font-size: clamp(2.2rem, 9vw, 4.7rem);
+  font-weight: 700;
+  color: #0057d8;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.18);
+  margin-bottom: -2px;
+}
+
+.subtitulo2 {
+  font-size: clamp(1.5rem, 6vw, 3.2rem);
+  font-weight: 300;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+}
+
+.imagen {
+    width: 500px !important;
+    max-width: 400px !important;
+    height: 450px !important;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-left: 100px;
+}
+
+/* ========== AYUDA ========== */
+.ayuda {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px 8% 10px;
+  background: #f8f8f8;
+  box-sizing: border-box;
+}
+
+.contenido {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 45px;
+}
+
+.texto-ayuda {
+  width: 45%;
+  max-width: 500px;
+}
+
+.texto-ayuda h1 {
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+  font-weight: 700;
+  color: #444;
+  line-height: 0.9;
+  white-space: nowrap;
+  margin-bottom: 14px;
+}
+
+.texto-ayuda h1 span {
+  color: #9BCB97;
+}
+
+.corazon {
+  width: clamp(80px, 14vw, 170px);
+  margin-left: -20px;
+  vertical-align: middle;
+  position: relative;
+  top: -4px;
+}
+
+.texto-ayuda p {
+  font-size: clamp(15px, 2vw, 21px);
+  line-height: 1.4;
+  color: #222;
+  margin-bottom: 20px;
+}
+
+.verde {
+  color: #9BCB97;
+  font-weight: bold;
+}
+
+.btn-ayuda {
+  background: #ff5757;
+  border: none;
+  border-radius: 60px;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.icono-ayuda img {
+  width: 42px;
+}
+
+.titulo-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+.sub-btn {
+  font-size: 12px;
+  color: #fff;
+  margin-top: 3px;
+}
+
+.imagen-ayuda img {
+  width: 100%;
+  max-width: 540px;
+  height: 290px;
+  object-fit: cover;
+  display: block;
+  border-radius: 20px;
+}
+
+.cards {
+  margin-top: 18px;
+  background: #fff;
+  border-radius: 28px;
+  padding: 18px 28px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.card-ayuda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 25%;
+}
+
+.card-ayuda img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.texto-card h3 {
+  font-size: 18px;
+  color: #25354A;
+  margin-bottom: 2px;
+  line-height: 1.1;
+}
+
+.texto-card p {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* ========== CATEGORÍAS ========== */
+.categorias {
+  min-height: calc(100vh - 75px);
+  padding: 6px 30px 12px;
+  background: linear-gradient(135deg, #6ee7df, #b9d7ff, #ffe5db);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  scroll-margin-top: 70px;
+  box-sizing: border-box;
+}
+
+.titulo-seccion {
+  text-align: center;
+  margin-top: -18px;
+  margin-bottom: 20px;
+}
+
+.titulo-seccion h1 {
+  font-size: 48px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.titulo-seccion p {
+  font-size: 18px;
+  margin-top: 6px;
+}
+
+.grid-categorias {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px 22px;
+    width: 100%;
+    max-width: 1050px;
+    justify-items: center;
+}
+
+.card {
+  width: 130px;
+  height: 130px;
+  border-radius: 30px;
+  border: 3px solid #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.10);
+  transition: transform 0.3s;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.card img {
+  width: 40px !important;
+  height: 40px;
+  object-fit: contain;
+  margin-bottom: 3px;
+}
+
+.card h4 {
+  font-size: 15px !important;
+  font-weight: 700;
+  color: #222;
+  line-height: 1.05;
+  margin: 0;
+  text-shadow:
+    -1px -1px 0 rgba(255,255,255,0.9),
+     1px -1px 0 rgba(255,255,255,0.9),
+    -1px  1px 0 rgba(255,255,255,0.9),
+     1px  1px 0 rgba(255,255,255,0.9);
+}
+
+.celeste { background: #aee8e6; }
+.amarillo { background: #f6db58; }
+.gris { background: #e5e5e5; }
+
+.categorias .grid-categorias {
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 10px 14px !important;
+  max-width: 850px !important;
+}
+
+.ultima-card {
+  grid-column: 6;
+}
+
+.fila-categorias {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 22px;
+  flex-wrap: nowrap;
+}
+.card {
+  grid-column: span 2;
+}
+
+.grid-categorias .card:nth-child(7) {
+  grid-column: 2 / span 2;
+}
+
+
+
+
+/* ========== AGENDA ========== */
+.agenda {
+  scroll-margin-top: 60px;
+  padding: 40px 0;
+}
+
+/* ========== TURISMO ========== */
+/* TURISMO AJUSTE FINAL */
+
+.turismo {
+  height: calc(100vh - 75px) !important;
+  padding: 15px 28px 8px !important;
+  background: #f8f8f8 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+}
+
+.contenido-turismo {
+  display: grid !important;
+  grid-template-columns: 32% 68% !important;
+  gap: 24px !important;
+  align-items: start !important;
+  margin-top: -45px !important;
+}
+
+
+.texto-turismo {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  transform: translateX(25px) !important;
+  max-width: 430px !important;
+}
+
+.texto-turismo h1 {
+  font-size: 68px !important;
+  line-height: 0.95 !important;
+  margin: 0 0 22px !important;
+  color: #444 !important;
+  font-weight: 800 !important;
+  text-align: left !important;
+}
+
+.texto-turismo span {
+  color: #9acb92 !important;
+  display: block !important;
+  white-space: nowrap !important;
+}
+
+.decoracion-turismo img {
+  width: 54px !important;
+  margin: -125px 0 62px 300px !important;
+  display: block !important;
+}
+
+.texto-turismo p{
+  max-width: 420px !important;
+  width: 420px !important;
+  font-size: 19px !important;
+  line-height: 1.3 !important;
+  margin: 8px 0 28px !important;
+  text-align: left !important;
+  color: #737373 !important;
+}
+
+.iconos-turismo{
+  display:flex !important;
+  justify-content:flex-start !important;
+  align-items: flex-start !important;
+  gap:12px !important;
+  width:fit-content !important;
+  margin:0 0 20px 0 !important;
+}
+
+.item{
+  width: 70px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  text-align:center !important;
+}
+
+.item img {
+  width: 80px !important;
+  height: 80px !important;
+  object-fit: contain !important;
+}
+
+.item p {
+  width:100% !important;
+  margin-top:6px !important;
+  margin-left:0 !important;
+  padding:0 !important;
+  text-align:center !important;
+  font-size:10px !important;
+  font-weight:700 !important;
+  line-height:1.1 !important;
+}
+
+.btn-turismo {
+  display: inline-block !important;
+  margin: 8px 0 0 0 !important;
+  margin-left:25px !important;
+  padding: 10px 24px !important;
+  background: #9acb92 !important;
+  color: #ffffff !important;
+  border-radius: 30px !important;
+  text-decoration: none !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  font-family: "Montserrat", sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+}
+
+.cards-turismo {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap:14px 18px;
+}
+
+.card-turismo {
+  background: #fff !important;
+  border: 2px solid #eee3d7 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  height: 224px !important;
+  box-sizing: border-box !important;
+}
+
+.card-turismo img {
+  width: 100% !important;
+  height: 124px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.info {
+  padding: 8px 7px 8px !important;
+}
+
+.info h3 {
+  font-size: 15px !important;
+  margin: 0 0 4px !important;
+  line-height: 1.1 !important;
+  color: #5a5a5a !important;
+  font-weight: 800 !important;
+}
+
+.info p {
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+  color: #737373 !important;
+}
+
+.frase-final {
+  margin: 6px auto 0 !important;
+  transform: translateY(-18px) !important;
+}
+
+/* ========== CONTACTO ========== */
+.contacto {
+  background: linear-gradient(135deg, #b8efe7 0%, #dce8f6 100%);
+  padding: 40px 16px;
+}
+
+.contenido-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.titulo-contacto {
+  width: 100%;
+}
+
+.titulo-contacto h1 {
+  font-size: clamp(28px, 6vw, 55px);
+  font-weight: 300;
+  color: #222;
+}
+
+.info-contacto {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.columna h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.columna p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.contact-link {
+  color: #333;
+  text-decoration: none;
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+}
+
+.contact-icon {
+  font-size: 18px;
+  color: #555;
+}
+
+.contact-social {
+  width: 18px;
+  height: 18px;
+  color: #555;
+}
+
+.email {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.email p {
+  font-size: 18px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* ========== HELP BOTTOM SHEET ========== */
+.overlay-ayuda {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  z-index: 9999;
+}
+
+.overlay-ayuda.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bottom-sheet {
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 35px 35px 0 0;
+  padding: 24px 20px 30px;
+  transform: translateY(100%);
+  transition: .3s;
+}
+
+.overlay-ayuda.active .bottom-sheet {
+  transform: translateY(0);
+}
+
+.barra {
+  width: 50px;
+  height: 5px;
+  background: #d1d5db;
+  border-radius: 10px;
+  margin: 0 auto 16px;
+}
+
+.emergencia {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #fff;
+  border-radius: 20px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.azul { background: #2563eb; }
+.rojo { background: #ff0033; }
+.violeta { background: #a020f0; }
+
+.icono {
+  width: 50px;
+  height: 50px;
+  background: rgba(255,255,255,.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.cerrar-modal {
+  width: 100%;
+  border: none;
+  background: #e5e7eb;
+  padding: 16px;
+  border-radius: 25px;
+  margin-top: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* ========== AREA MODAL ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 12px;
+}
+
+.modal-content {
+  background: #f8f8f8;
+  padding: 1.5rem;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 750px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+}
+
+.btn-volver {
+  background: #9acb92;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.btn-volver:hover {
+  background: #84b87d;
+}
+
+.modal-body {
+  text-align: left;
+}
+
+.titulo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.area-avatar {
+  width: 70px;
+  height: 70px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.area-avatar img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.titulo-area h1 {
+  font-size: clamp(24px, 6vw, 55px);
+  color: #444;
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.accent-line {
+  width: 60px;
+  height: 4px;
+  border-radius: 10px;
+}
+
+.intro-area {
+  color: #737373;
+  font-size: clamp(16px, 3vw, 22px);
+  line-height: 1.5;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card-info {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.06);
+}
+
+.card-info h3 {
+  font-size: clamp(18px, 3vw, 26px);
+  margin-bottom: 10px;
+}
+
+.card-info p {
+  color: #737373;
+  font-size: clamp(14px, 2.5vw, 17px);
+  line-height: 1.5;
+}
+
+.tag-telefono {
+  display: inline-block;
+  background: #e2e8f0;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  margin: 0.15rem 0.2rem;
+  font-size: 0.85rem;
+}
+
+.link-card,
+.link-value,
+.link-meta,
+.link-item {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+}
+
+.link-card:hover,
+.link-tag:hover,
+.link-value:hover span,
+.link-meta:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+.link-tag {
+  text-decoration: none;
+  color: inherit;
+}
+
+.link-meta {
+  color: #2563eb;
+}
+
+.emergencia-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.emergencia-link:hover {
+  opacity: 0.9;
+}
+
+.actividades-seccion {
+  margin-top: 8px;
+}
+
+.seccion-subtitle {
+  font-size: clamp(22px, 4vw, 32px);
+  margin-bottom: 12px;
+}
+
+.actividad-card h3 {
+  font-size: clamp(16px, 3vw, 22px);
+}
+
+.actividad-sede {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.actividad-desc {
+  color: #737373;
+  font-size: 14px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.actividad-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #555;
+}
+
+.sin-actividades {
+  text-align: center;
+  color: #94a3b8;
+  margin-top: 0.75rem;
+  font-size: 16px;
+}
+
+/* ========== TABLET (576px+) ========== */
+@media (min-width: 576px) {
+  header {
+    padding: 12px 24px;
+  }
+
+  .logo {
+    width: 160px;
+  }
+
+  .hero {
+    padding: 80px 24px 60px;
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .texto {
+    top: -30px;
+  }
+
+  .contenedor-texto {
+    transform: translateX(20px);
+  }
+
+  .imagen {
+    width: min(45vw, 320px);
+    border-radius: 40px;
+  }
+
+  .ayuda {
+    padding: 50px 24px;
+  }
+
+  .categorias {
+    padding: 50px 24px;
+  }
+
+  .grid-categorias {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    border-radius: 40px;
+  }
+
+  .turismo {
+    padding: 50px 24px;
+  }
+
+  .contacto {
+    padding: 50px 24px;
+  }
+
+  .modal-content {
+    padding: 2rem;
+  }
+
+  .btn-volver {
+    width: auto;
+  }
+
+  .overlay-ayuda {
+    align-items: center;
+  }
+
+  .bottom-sheet {
+    width: auto;
+    max-width: 520px;
+    border-radius: 35px;
+    padding: 32px;
+    margin: 20px;
+  }
+}
+
+/* ========== TABLET LARGE / DESKTOP (768px+) ========== */
+@media (min-width: 768px) {
+  .hamburger {
+    display: none;
+  }
+
+  .nav-overlay {
+    display: none !important;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: row;
+    position: static;
+    width: auto;
+    max-width: none;
+    height: auto;
+    background: #dfeceb;
+    padding: 14px 30px;
+    gap: 30px;
+    border-radius: 30px;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  nav a {
+    font-size: 16px;
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .hero {
+    flex-direction: row;
+    height: calc(100vh - 80px);
+    justify-content: center;
+    gap: 30px;
+    padding: 0 30px;
+  }
+
+  .texto {
+    top: -30px;
+  }
+
+  .contenedor-texto {
+    transform: translateX(40px);
+  }
+
+  .imagen {
+    width: min(40vw, 380px);
+    height: auto;
+    aspect-ratio: 470 / 540;
+    border-radius: 50px;
+  }
+
+  .ayuda {
+    padding: 60px 30px;
+  }
+
+  .contenido {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0;
+    position: relative;
+  }
+
+  .texto-ayuda h1 {
+    position: relative;
+    z-index: 1;
+    margin-right: -20%;
+  }
+
+  .cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 30px;
+    gap: 20px;
+  }
+
+  .card-ayuda {
+    flex: 1;
+    min-width: 200px;
+    max-width: 260px;
+  }
+
+  .card-ayuda img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .categorias {
+    min-height: 100vh;
+    padding: 60px 30px;
+  }
+
+  .grid-categorias {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 900px;
+  }
+
+  .card {
+    width: 100%;
+    aspect-ratio: auto;
+    height: 180px;
+    border-radius: 50px;
+  }
+
+  .card img {
+    width: 70px;
+  }
+
+  .card h4 {
+    font-size: 18px;
+  }
+
+  .turismo {
+    padding: 60px 30px;
+  }
+
+  .contenido-turismo {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .texto-turismo {
+    width: 40%;
+    margin-top: 40px;
+  }
+
+  .decoracion-turismo img {
+    margin-left: auto;
+  }
+
+  .cards-turismo {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .contacto {
+    padding: 50px 30px;
+  }
+
+  .contenido-contacto {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .titulo-contacto {
+    width: 40%;
+  }
+
+  .info-contacto {
+    width: 50%;
+    gap: 40px;
+  }
+
+  .modal-content {
+    padding: 2.5rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+/* ========== DESKTOP (1024px+) ========== */
+@media (min-width: 1024px) {
+  header {
+    padding: 12px 50px;
+  }
+
+  .hero {
+    flex-direction: row;
+    height: calc(100vh - 80px);
+    padding: 0 50px;
+    justify-content: space-around;
+    gap: 0;
+  }
+
+  .texto {
+    top: -40px;
+  }
+
+  .contenedor-texto {
+    transform: translateX(70px);
+  }
+
+  .imagen {
+    width: 470px;
+    height: 540px;
+    border-radius: 60px;
+  }
+
+  .ayuda {
+    padding: 80px 50px;
+  }
+
+  .contenido {
+    gap: 0;
+  }
+
+  .texto-ayuda h1 {
+    margin-right: -30%;
+  }
+
+  .card-ayuda img {
+    width: 130px;
+    height: 130px;
+  }
+
+  .card-ayuda {
+    max-width: 300px;
+  }
+
+  .categorias {
+    padding: 80px 50px;
+  }
+
+  .grid-categorias {
+    gap: 50px;
+  }
+
+  .card {
+    width: 200px;
+    height: 190px;
+    border-radius: 70px;
+  }
+
+  .card img {
+    width: 90px;
+  }
+
+  .turismo {
+    padding: 80px 50px;
+  }
+
+  .texto-turismo {
+    margin-top: 80px;
+  }
+
+  .cards-turismo {
+    grid-template-columns: repeat(3, 260px);
+    gap: 25px;
+  }
+
+  .card-turismo {
+    width: 260px;
+    height: 310px;
+  }
+
+  .contacto {
+    padding: 80px 50px;
+  }
+
+  .email {
+    margin-top: 80px;
+  }
+}
+
+/* ========== LARGE DESKTOP (1280px+) ========== */
+@media (min-width: 1280px) {
+  .grid-categorias {
+    gap: 80px;
+  }
+}
